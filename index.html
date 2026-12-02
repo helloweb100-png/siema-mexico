@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="es-MX" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SIEMA México | Automatización industrial, PLC, robots y diseño de máquinas en Celaya, Gto.</title>
+<meta name="description" content="Automatización industrial en Celaya, Gto.: diseño de máquinas, programación de PLC, HMI y robots, tableros de control y venta de equipo. Cotice con SIEMA México.">
+<meta name="theme-color" content="#F3F6FB">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="SIEMA México">
+<meta property="og:title" content="SIEMA México | Del plano a la línea en marcha">
+<meta property="og:description" content="Ingeniería mecánica, eléctrica y de automatización: diseñamos la máquina, la fabricamos, la programamos y la integramos en su planta.">
+<meta property="og:image" content="assets/logo-icono.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="assets/logo-icono.png">
+<link rel="apple-touch-icon" href="assets/logo-icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.className="js";</script>
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "SIEMA México",
+  "alternateName": "SIEMAMEXICO",
+  "description": "Servicio de ingeniería en automatización e integración de maquinaria industrial: diseño de máquinas, programación de PLC, HMI, robots, visión, seguridad industrial y venta de equipo.",
+  "telephone": "+52 461 232 2115",
+  "email": "juan.siemamexico@gmail.com",
+  "logo": "assets/logo-icono.png",
+  "image": "assets/logo-icono.png",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Azalea 43, Col. Valle Hermoso",
+    "addressLocality": "Celaya",
+    "addressRegion": "Guanajuato",
+    "addressCountry": "MX"
+  }
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+<script src="script.js" defer></script>
+<noscript><style>#loader{display:none!important}</style></noscript>
+</head>
+<body>
+
+<!-- Sprite de iconos de línea (reutilizados con <use>) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="ic-auto" viewBox="0 0 24 24"><path d="M3 14l2-5a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 5v4H3z M7 18v2 M17 18v2 M3 14h18"/><circle cx="7.5" cy="14" r="1"/><circle cx="16.5" cy="14" r="1"/></symbol>
+    <symbol id="ic-press" viewBox="0 0 24 24"><path d="M6 3h12v4H6z M10 7v8 M14 7v8 M4 21h16 M7 15h10v3H7z"/></symbol>
+    <symbol id="ic-plan" viewBox="0 0 24 24"><path d="M4 4h16v16H4z M4 9h16 M9 9v11"/></symbol>
+    <symbol id="ic-bottle" viewBox="0 0 24 24"><path d="M10 3h4v3l2 3v12H8V9l2-3z M8 13h8"/></symbol>
+    <symbol id="ic-flask" viewBox="0 0 24 24"><path d="M9 3h6 M10 3v6l-5 10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2l-5-10V3 M8 15h8"/></symbol>
+    <symbol id="ic-crane" viewBox="0 0 24 24"><path d="M4 21h16 M7 21V8 M7 8h13 M7 8l6-5 M17 8v6 M15.500 14h3v3h-3z"/></symbol>
+    <symbol id="ic-shop" viewBox="0 0 24 24"><path d="M4 9l1-5h14l1 5 M4 9a2.500 2.500 0 0 0 5 0 2.500 2.500 0 0 0 6 0 2.500 2.500 0 0 0 5 0 M5 11v9h14v-9 M10 20v-5h4v5"/></symbol>
+    <symbol id="ic-ladle" viewBox="0 0 24 24"><path d="M5 10h12l-1 8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z M17 12h3 M11 10V5 M8 5h6"/></symbol>
+    <symbol id="ic-bolt" viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></symbol>
+    <symbol id="ic-plc" viewBox="0 0 24 24"><path d="M3 5h18v14H3z M7 9h2 M7 12h2 M7 15h2 M13 9h5 M13 13h5"/></symbol>
+    <symbol id="ic-sensor" viewBox="0 0 24 24"><path d="M3 9v6 M3 12h10 M13 7v10 M13 7l7-3v16l-7-3"/></symbol>
+    <symbol id="ic-pneu" viewBox="0 0 24 24"><path d="M3 10h12v4H3z M15 12h6 M6 10V6 M10 14v4 M4 18h8"/></symbol>
+    <symbol id="ic-conv" viewBox="0 0 24 24"><path d="M3 15h18v4H3z M6 15V9h4v6 M13 15v-4h5v4"/></symbol>
+    <symbol id="ic-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/></symbol>
+    <symbol id="ic-helmet" viewBox="0 0 24 24"><path d="M4 16a8 8 0 0 1 16 0z M3 16h18v3H3z M12 8V5"/></symbol>
+    <symbol id="ic-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.500 3.500A11 11 0 0 0 3.200 17.300L2 22l4.800-1.200A11 11 0 1 0 20.500 3.500zM12 20.500a9 9 0 0 1-4.600-1.300l-.3-.2-2.800.7.8-2.700-.2-.3A9 9 0 1 1 12 20.500zm5-6.700c-.3-.1-1.600-.8-1.900-.9s-.5-.1-.6.1-.7.9-.9 1.100-.3.2-.6 0a7.400 7.400 0 0 1-3.700-3.200c-.3-.5.3-.5.8-1.500a.5.5 0 0 0 0-.5l-.9-2c-.2-.5-.5-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.800 11.800 11.800 0 0 0 4.500 4c1.700.7 2.300.8 3.200.7a2.700 2.700 0 0 0 1.800-1.300 2.200 2.200 0 0 0 .2-1.300c-.1-.1-.3-.2-.6-.3z"/></symbol>
+    <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M5 12h14 M13 6l6 6-6 6"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ CARGADOR: Arranque del sistema ============ -->
+<div id="loader" role="status" aria-live="polite" aria-label="Cargando SIEMA México">
+  <div class="ld__door ld__door--t"></div>
+  <div class="ld__door ld__door--b"></div>
+  <div class="ld__core">
+    <div class="ld__logo">
+      <svg viewBox="0 0 240 240" class="ld__svg" aria-hidden="true">
+        <polygon class="ld__rhombus" points="120,14 226,120 120,226 14,120" fill="none" stroke="#0A2463" stroke-width="3" pathLength="1"/>
+        <circle class="ld__ring" cx="120" cy="120" r="104" fill="none" stroke="#14C8F5" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
+        <path d="M44 62V44h18 M196 62V44h-18 M44 178v18h18 M196 178v18h-18" fill="none" stroke="#0A2463" stroke-width="3" stroke-linecap="square"/>
+      </svg>
+      <img src="assets/logo-icono.png" alt="SIEMA México" width="96" height="89" class="ld__img">
+      <i class="ld__scan"></i>
+    </div>
+    <div class="ld__log" aria-hidden="true">
+      <p data-l="0">&gt; INICIALIZANDO E/S ........ <b>OK</b></p>
+      <p data-l="1">&gt; CARGANDO PROGRAMA ...... <b>OK</b></p>
+      <p data-l="2">&gt; MODO AUTO · RUN</p>
+    </div>
+    <div class="ld__bar" aria-hidden="true"><span class="ld__led"></span><div class="ld__cells"></div><span class="ld__pct">000%</span></div>
+  </div>
+</div>
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<!-- ============ HEADER ============ -->
+<header class="hdr" id="hdr">
+  <div class="hdr__in">
+    <a class="brand" href="#inicio" aria-label="SIEMA México, ir al inicio">
+      <img src="assets/logo-icono.png" alt="" width="36" height="33">
+      <span class="brand__t"><b>SIEMA</b><small>MÉXICO</small></span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#proceso">Proceso</a>
+      <a href="#capacidades">Capacidades</a>
+      <a href="#seguridad">Seguridad</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#sectores">Sectores</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <button class="btn btn--sm btn--pri hdr__cta" data-wa="Hola, vi la página de SIEMA México y quiero hablar con un ingeniero sobre mi proyecto."><span>Hablar con un ingeniero</span></button>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menú móvil">
+    <a href="#proceso" style="--k:0">Proceso</a>
+    <a href="#capacidades" style="--k:1">Capacidades</a>
+    <a href="#seguridad" style="--k:2">Seguridad</a>
+    <a href="#equipo" style="--k:3">Equipo</a>
+    <a href="#sectores" style="--k:4">Sectores</a>
+    <a href="#contacto" style="--k:5">Contacto</a>
+  </nav>
+  <button class="btn btn--wa" data-wa="Hola, vi la página de SIEMA México y quiero hablar con un ingeniero sobre mi proyecto."><svg class="ic" aria-hidden="true"><use href="#ic-wa"/></svg><span>Hablar con un ingeniero</span></button>
+</div>
+
+<main id="contenido">
+
+<!-- ============ S1 · HERO ============ -->
+<section class="hero grid-bg" id="inicio" aria-labelledby="h-hero">
+  <canvas id="flow" aria-hidden="true"></canvas>
+  <div class="hero__spot" aria-hidden="true"></div>
+  <div class="hero__in wrap-x">
+    <div class="hero__txt">
+      <p class="tag"><i class="dot"></i>SIEMA MÉXICO · AUTOMATIZACIÓN INDUSTRIAL · CELAYA, GTO.</p>
+      <h1 id="h-hero">
+        <span class="w"><span class="wi">Del</span></span>
+        <span class="w"><span class="wi">plano</span></span>
+        <span class="w"><span class="wi">a</span></span>
+        <span class="w"><span class="wi">la</span></span>
+        <span class="w"><span class="wi">línea</span></span>
+        <em class="sweep"><span class="w"><span class="wi">en</span></span> <span class="w"><span class="wi">marcha</span></span></em><span class="w"><span class="wi">.</span></span>
+      </h1>
+      <p class="hero__sub hr">Ingeniería mecánica, eléctrica y de automatización: diseñamos la máquina, la fabricamos, la programamos y la integramos en su planta.</p>
+      <div class="hero__cta hr">
+        <button class="btn btn--pri btn--lg mag" data-wa="Hola, quiero automatizar mi línea de producción. ¿Me pueden asesorar?"><span>Quiero automatizar mi línea</span><svg class="ic" aria-hidden="true"><use href="#ic-arrow"/></svg></button>
+        <a class="btn btn--ghost btn--lg" href="#proceso"><span>Ver cómo trabajamos</span></a>
+      </div>
+      <p class="micro hr">Hable directo con Juan Vera · 9:00 a 18:00 h</p>
+    </div>
+
+    <div class="module" id="module" role="img" aria-label="Módulo 3D de cinco capas: mecánica, potencia, control PLC, HMI y datos, con el logotipo de SIEMA en la tapa">
+      <div class="module__scene">
+        <div class="stack" id="stack">
+          <div class="floor"></div>
+          <i class="beam" style="--bx:0;--by:0"><b class="pk"></b></i>
+          <i class="beam" style="--bx:1;--by:0"><b class="pk"></b></i>
+          <i class="beam" style="--bx:0;--by:1"><b class="pk"></b></i>
+          <i class="beam" style="--bx:1;--by:1"><b class="pk"></b></i>
+
+          <div class="wrap3" style="--i:0"><div class="plate" data-p="0">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+              <g class="gear-spin"><circle cx="100" cy="100" r="54" fill="none" stroke="#0A2463" stroke-width="14" stroke-dasharray="5.7 5.7"/><circle cx="100" cy="100" r="46" fill="rgba(74,144,217,.14)" stroke="#0A2463" stroke-width="2"/><circle cx="100" cy="100" r="30" fill="none" stroke="#4A90D9" stroke-width="1.500" stroke-dasharray="3 4"/><circle cx="100" cy="100" r="11" fill="#0A2463"/><path d="M100 54v92 M54 100h92" stroke="#0A2463" stroke-width="1.500"/></g>
+              <g fill="#fff" stroke="#0A2463" stroke-width="2"><circle cx="22" cy="22" r="6"/><circle cx="178" cy="22" r="6"/><circle cx="22" cy="178" r="6"/><circle cx="178" cy="178" r="6"/></g>
+              <path d="M30 188h140 M30 184v8 M170 184v8" stroke="#14C8F5" stroke-width="1.500" fill="none"/>
+            </svg></div></div>
+
+          <div class="wrap3" style="--i:1"><div class="plate" data-p="1">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+              <g fill="rgba(10,36,99,.08)" stroke="#0A2463" stroke-width="2"><rect x="24" y="30" width="30" height="64" rx="3"/><rect x="64" y="30" width="30" height="64" rx="3"/><rect x="104" y="30" width="30" height="64" rx="3"/><rect x="144" y="30" width="30" height="64" rx="3"/></g>
+              <g fill="#0A2463"><rect x="33" y="40" width="12" height="18" rx="2"/><rect x="73" y="40" width="12" height="18" rx="2"/><rect x="113" y="40" width="12" height="18" rx="2"/><rect x="153" y="40" width="12" height="18" rx="2" fill="#FF5A1F"/></g>
+              <path d="M39 94v36 M79 94v36 M119 94v36 M159 94v36" stroke="#0A2463" stroke-width="2" fill="none"/>
+              <path d="M20 130h160 M20 150h160 M20 170h160" stroke="#C9D6EA" stroke-width="6" fill="none"/>
+              <path class="flowline" d="M20 130h160 M20 150h160 M20 170h160" stroke="#14C8F5" stroke-width="3" fill="none" stroke-dasharray="8 22" stroke-linecap="round"/>
+              <path class="flowline f2" d="M39 94v36 M79 94v36 M119 94v36" stroke="#14C8F5" stroke-width="2.500" fill="none" stroke-dasharray="5 15" stroke-linecap="round"/>
+            </svg></div></div>
+
+          <div class="wrap3" style="--i:2"><div class="plate" data-p="2">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+              <path d="M34 22v104 M166 22v104" stroke="#0A2463" stroke-width="3" fill="none"/>
+              <g stroke="#0A2463" stroke-width="2" fill="none"><path d="M34 44h40 M126 44h40 M34 76h40 M126 76h40 M34 108h40 M126 108h40"/></g>
+              <g fill="none" stroke="#0A2463" stroke-width="2"><path d="M74 36v16 M90 36v16 M74 44h16"/><path d="M74 68v16 M90 68v16 M74 76h16"/><path d="M74 100v16 M90 100v16 M74 108h16"/><circle cx="142" cy="44" r="9"/><circle cx="142" cy="76" r="9"/><circle cx="142" cy="108" r="9"/></g>
+              <path class="rung r1" d="M90 44h36" stroke="#14C8F5" stroke-width="3" fill="none"/>
+              <path class="rung r2" d="M90 76h36" stroke="#14C8F5" stroke-width="3" fill="none"/>
+              <path class="rung r3" d="M90 108h36" stroke="#14C8F5" stroke-width="3" fill="none"/>
+              <g><rect x="40" y="146" width="120" height="30" rx="6" fill="rgba(10,36,99,.08)" stroke="#0A2463" stroke-width="2"/><circle class="led l1" cx="58" cy="161" r="5"/><circle class="led l2" cx="80" cy="161" r="5"/><circle class="led l3" cx="102" cy="161" r="5"/><circle class="led l4" cx="124" cy="161" r="5"/><circle class="led l5" cx="146" cy="161" r="5"/></g>
+            </svg></div></div>
+
+          <div class="wrap3" style="--i:3"><div class="plate" data-p="3">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+              <rect x="20" y="28" width="160" height="120" rx="10" fill="#050B1F" stroke="#0A2463" stroke-width="3"/>
+              <rect x="30" y="38" width="140" height="14" rx="3" fill="#0A2463"/><text x="36" y="48.500" font-family="IBM Plex Mono, monospace" font-size="8" fill="#14C8F5">AUTO · RUN</text>
+              <path class="trend" d="M32 128 L52 112 L72 120 L92 90 L112 100 L132 74 L152 84 L168 66" fill="none" stroke="#14C8F5" stroke-width="2.500" stroke-linejoin="round" pathLength="1"/>
+              <path d="M32 128H168 M32 108H168 M32 88H168" stroke="rgba(20,200,245,.2)" stroke-width="1"/>
+              <g><circle cx="46" cy="166" r="8" fill="#1FAF5A"/><circle cx="76" cy="166" r="8" fill="#14C8F5"/><circle class="blink" cx="106" cy="166" r="8" fill="#FF5A1F"/><rect x="128" y="158" width="44" height="16" rx="4" fill="none" stroke="#0A2463" stroke-width="2"/></g>
+            </svg></div></div>
+
+          <div class="wrap3" style="--i:4"><div class="plate plate--top" data-p="4">
+            <img src="assets/logo-icono.png" alt="" width="96" height="89" class="plate__logo">
+            <i class="plate__ring"></i>
+          </div></div>
+        </div>
+      </div>
+      <ol class="mlabels" id="mlabels" aria-hidden="true">
+        <li class="on">01 · MECÁNICA</li><li>02 · POTENCIA</li><li>03 · CONTROL</li><li>04 · HMI</li><li>05 · DATOS</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="hero__foot" aria-hidden="true">
+    <span class="scrollcue"><span class="belt"><i class="box"></i></span>Desliza</span>
+    <span class="mono-mini">PLANO · ESC 1:1 · REV 2026</span>
+  </div>
+</section>
+
+<!-- ============ S2 · PLATAFORMAS ============ -->
+<section class="plat" id="plataformas" aria-labelledby="h-plat">
+  <div class="wrap-x plat__head">
+    <p class="label" data-reveal="up">01 · EL IDIOMA DE SU PLANTA</p>
+    <h2 id="h-plat" data-reveal="up" style="--d:.08s">Hablamos el idioma de su planta.</h2>
+    <p class="lead" data-reveal="up" style="--d:.16s">Programamos, integramos y suministramos equipo de las plataformas industriales que ya trabajan en su línea.</p>
+  </div>
+  <div class="mq" data-dir="-1" aria-label="Marcas de referencia: Siemens, Allen-Bradley, Omron, Mitsubishi Electric, Yaskawa, ABB, Fanuc, Cognex, Keyence, Festo, SMC, Parker">
+    <ul class="mq__track">
+      <li>SIEMENS</li><li>ALLEN-BRADLEY</li><li>OMRON</li><li>MITSUBISHI ELECTRIC</li><li>YASKAWA</li><li>ABB</li><li>FANUC</li><li>COGNEX</li><li>KEYENCE</li><li>FESTO</li><li>SMC</li><li>PARKER</li>
+    </ul>
+  </div>
+  <div class="mq mq--b" data-dir="1" aria-hidden="true">
+    <ul class="mq__track">
+      <li>BANNER</li><li>TURCK</li><li>SICK</li><li>DANFOSS</li><li>FUJI ELECTRIC</li><li>EMERSON</li><li>BUCHER HYDRAULICS</li><li>GRACO</li><li>DONALDSON</li><li>FAGOR</li><li>DAYTON</li><li>HEIDENHAIN</li>
+    </ul>
+  </div>
+  <p class="wrap-x note">Marcas citadas como referencia; pertenecen a sus respectivos titulares.</p>
+</section>
+
+<!-- ============ S3 · PROPUESTA DE VALOR ============ -->
+<section class="why grid-bg" id="nosotros" aria-labelledby="h-why">
+  <div class="wrap-x why__grid">
+    <div class="why__left">
+      <p class="label" data-reveal="up">02 · POR QUÉ SIEMA</p>
+      <h2 id="h-why" data-reveal="up" style="--d:.08s">Una línea detenida no espera. Su proveedor de ingeniería tampoco debería.</h2>
+      <p class="lead" data-reveal="up" style="--d:.16s">Somos un servicio de ingeniería en automatización e integración de maquinaria industrial, comprometido con la seguridad, la calidad y la entrega al cliente.</p>
+      <div data-reveal="up" style="--d:.24s"><button class="btn btn--pri mag" data-wa="Hola, quiero contarles el reto que tenemos en nuestra planta."><span>Cuéntenos su reto</span><svg class="ic" aria-hidden="true"><use href="#ic-arrow"/></svg></button></div>
+    </div>
+    <div class="deck" id="deck">
+      <article class="dcard" style="--i:0" data-reveal="up">
+        <div class="dcard__in">
+          <span class="num-out">01</span>
+          <svg class="dico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="draw" d="M32 6l20 8v16c0 14-9 24-20 28C21 54 12 44 12 30V14z"/><path class="draw" d="M22 32l7 7 13-14"/></svg>
+          <h3>Seguridad primero</h3>
+          <p>Cortinas, interlocks y paros de emergencia desde el plano, no como parche.</p>
+        </div>
+      </article>
+      <article class="dcard" style="--i:1" data-reveal="up">
+        <div class="dcard__in">
+          <span class="num-out">02</span>
+          <svg class="dico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="draw" d="M4 32s10-18 28-18 28 18 28 18-10 18-28 18S4 32 4 32z"/><circle class="draw" cx="32" cy="32" r="8"/><path class="draw" d="M32 4v6 M32 54v6"/></svg>
+          <h3>Calidad en cada pieza</h3>
+          <p>Visión, pokayokes y trazabilidad con marcaje QR láser.</p>
+        </div>
+      </article>
+      <article class="dcard" style="--i:2" data-reveal="up">
+        <div class="dcard__in">
+          <span class="num-out">03</span>
+          <svg class="dico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="draw" d="M8 12v44h48"/><path class="draw" d="M14 22l14 10 10-6 16 18"/><path class="draw" d="M44 44h10V34"/></svg>
+          <h3>Costos que bajan con proceso</h3>
+          <p>Enfocados a reducir costos operativos mediante la optimización de proceso.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div class="gauges" aria-label="Cifras de SIEMA México">
+    <div class="wrap-x gauges__in">
+      <div class="gauge" data-reveal="up">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="g-track" cx="60" cy="60" r="48" pathLength="100"/><circle class="g-val" cx="60" cy="60" r="48" pathLength="100" style="--gt:.72"/></svg>
+        <div class="gauge__n"><span>+</span><b data-count="10">10</b></div>
+        <p>años de experiencia en servicio a la industria automotriz</p>
+      </div>
+      <div class="gauge" data-reveal="up" style="--d:.1s">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="g-track" cx="60" cy="60" r="48" pathLength="100"/><circle class="g-val" cx="60" cy="60" r="48" pathLength="100" style="--gt:.9"/></svg>
+        <div class="gauge__n"><b data-count="9">9</b></div>
+        <p>sectores industriales atendidos</p>
+      </div>
+      <div class="gauge" data-reveal="up" style="--d:.2s">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="g-track" cx="60" cy="60" r="48" pathLength="100"/><circle class="g-val" cx="60" cy="60" r="48" pathLength="100" style="--gt:.6"/></svg>
+        <div class="gauge__n"><b data-count="4">4</b></div>
+        <p>plataformas de PLC: Allen-Bradley, Siemens, Omron y Mitsubishi</p>
+      </div>
+      <div class="gauge" data-reveal="up" style="--d:.3s">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="g-track" cx="60" cy="60" r="48" pathLength="100"/><circle class="g-val" cx="60" cy="60" r="48" pathLength="100" style="--gt:.6"/></svg>
+        <div class="gauge__n"><b data-count="4">4</b></div>
+        <p>marcas de robots: Yaskawa, ABB, Fanuc y Mitsubishi</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S4 · DEL PLANO A LA LÍNEA ============ -->
+<section class="line" id="proceso" aria-labelledby="h-line">
+  <div class="line__sticky">
+    <div class="line__head wrap-x">
+      <p class="label" data-reveal="up">03 · PROCESO</p>
+      <h2 id="h-line" data-reveal="up" style="--d:.08s">Seis estaciones. Un solo equipo de ingeniería.</h2>
+    </div>
+    <div class="rail" aria-hidden="true">
+      <div class="rail__bar"><i class="rail__fill"></i><span class="rail__ship"></span></div>
+      <ol class="rail__nodes"><li>01</li><li>02</li><li>03</li><li>04</li><li>05</li><li>06</li></ol>
+    </div>
+    <div class="line__viewport">
+      <div class="line__track" id="track">
+
+        <article class="st" data-reveal="up">
+          <div class="st__txt">
+            <span class="num-out big">01</span>
+            <p class="label">ESTACIÓN 01</p>
+            <h3>Diseño (CAD)</h3>
+            <p>Planos 2D, modelado 3D, troqueles, moldes, gauges, fixtures y herramentales.</p>
+            <ul class="chips"><li>Planos 2D</li><li>Modelado 3D</li><li>Troqueles</li><li>Fixtures</li></ul>
+          </div>
+          <div class="st__card">
+            <svg viewBox="0 0 320 220" aria-hidden="true" fill="none" stroke="#0A2463" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+              <path class="draw" d="M160 30L250 75L160 120L70 75Z" fill="rgba(74,144,217,.14)"/>
+              <path class="draw" d="M70 75V140L160 185V120"/><path class="draw" d="M250 75V140L160 185"/>
+              <ellipse class="draw" cx="160" cy="75" rx="22" ry="11" stroke="#14C8F5"/>
+              <path class="draw" d="M52 82V147 M46 82h12 M46 147h12" stroke="#4A90D9" stroke-width="1.500"/>
+              <path class="draw" d="M70 160L160 205 M70 154v12 M160 199v12" stroke="#4A90D9" stroke-width="1.500"/>
+              <text x="16" y="118" font-family="IBM Plex Mono, monospace" font-size="10" fill="#4A5877" stroke="none">65</text>
+              <text x="108" y="204" font-family="IBM Plex Mono, monospace" font-size="10" fill="#4A5877" stroke="none">120</text>
+              <path class="draw" d="M262 50l24-14 M286 36v14" stroke="#FF5A1F" stroke-width="1.500"/>
+            </svg>
+          </div>
+        </article>
+
+        <article class="st" data-reveal="up">
+          <div class="st__txt">
+            <span class="num-out big">02</span>
+            <p class="label">ESTACIÓN 02</p>
+            <h3>Simulación (CAE)</h3>
+            <p>Simulamos funcionamiento, elemento finito, factor de seguridad y fluidos antes de cortar metal.</p>
+            <ul class="chips"><li>Elemento finito</li><li>Factor de seguridad</li><li>Fluidos</li></ul>
+          </div>
+          <div class="st__card">
+            <svg viewBox="0 0 320 220" aria-hidden="true" fill="none" stroke="#0A2463" stroke-width="2" stroke-linejoin="round">
+              <defs><linearGradient id="heat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF3B30"/><stop offset=".3" stop-color="#FFC400"/><stop offset=".65" stop-color="#14C8F5"/><stop offset="1" stop-color="#1F4FD0"/></linearGradient></defs>
+              <path class="heatfill" d="M40 40H280V96H112V184H40Z" fill="url(#heat)" stroke="none"/>
+              <path class="draw" d="M40 40H280V96H112V184H40Z"/>
+              <g class="draw" stroke="rgba(10,36,99,.55)" stroke-width="1"><path d="M40 40L80 96 M80 40L120 96 M120 40L160 96 M160 40L200 96 M200 40L240 96 M240 40L280 96 M40 96H112 M80 40L40 96 M120 40L80 96 M160 40L120 96 M200 40L160 96 M240 40L200 96 M280 40L240 96 M40 96L112 140 M40 140H112 M40 184L112 140 M40 140L76 184 M76 96V184 M112 96L76 140"/></g>
+              <path class="draw" d="M296 60v24 M290 78l6 8 6-8" stroke="#FF5A1F"/>
+              <text x="190" y="150" font-family="IBM Plex Mono, monospace" font-size="10" fill="#4A5877" stroke="none">FS = 2.4</text>
+            </svg>
+          </div>
+        </article>
+
+        <article class="st" data-reveal="up">
+          <div class="st__txt">
+            <span class="num-out big">03</span>
+            <p class="label">ESTACIÓN 03</p>
+            <h3>Fabricación (CAM y pailería)</h3>
+            <p>Centros CNC, torno, fresadora, texturizado, moleteado; flechas, engranes, matrices, celdas, gabinetes y transportadores.</p>
+            <ul class="chips"><li>Centros CNC</li><li>Torno y fresadora</li><li>Pailería</li><li>Engranes</li></ul>
+          </div>
+          <div class="st__card">
+            <svg viewBox="0 0 320 220" aria-hidden="true" fill="none" stroke="#0A2463" stroke-width="2" stroke-linejoin="round">
+              <g class="gear-spin2"><circle cx="90" cy="110" r="52" stroke-width="16" stroke-dasharray="6.800 6.800"/><circle cx="90" cy="110" r="42" fill="rgba(74,144,217,.14)"/><circle cx="90" cy="110" r="10" fill="#0A2463"/><path d="M90 68v84 M48 110h84"/></g>
+              <path id="tp" class="draw" d="M180 40H290V180H180Z M196 56H274V164H196Z M212 72H258V148H212Z" stroke="#14C8F5"/>
+              <circle r="5" fill="#FF5A1F" stroke="none"><animateMotion dur="6s" repeatCount="indefinite" path="M180 40H290V180H180Z M196 56H274V164H196Z M212 72H258V148H212Z"/></circle>
+            </svg>
+          </div>
+        </article>
+
+        <article class="st" data-reveal="up">
+          <div class="st__txt">
+            <span class="num-out big">04</span>
+            <p class="label">ESTACIÓN 04</p>
+            <h3>Control</h3>
+            <p>Tableros de control y potencia; programación PLC y HMI en Allen-Bradley, Siemens, Omron y Mitsubishi.</p>
+            <ul class="chips"><li>Tableros</li><li>PLC</li><li>HMI</li><li>PID</li></ul>
+          </div>
+          <div class="st__card">
+            <svg viewBox="0 0 320 220" aria-hidden="true" fill="none" stroke="#0A2463" stroke-width="2" stroke-linecap="round">
+              <path class="draw" d="M30 24V196 M170 24V196"/>
+              <g><path class="draw" d="M30 55H70 M100 55H170"/><path class="draw" d="M70 45v20 M100 45v20"/><path class="rung r1" d="M100 55H170" stroke="#14C8F5" stroke-width="3"/></g>
+              <g><path class="draw" d="M30 110H70 M100 110H170"/><path class="draw" d="M70 100v20 M100 100v20"/><path class="rung r2" d="M100 110H170" stroke="#14C8F5" stroke-width="3"/></g>
+              <g><path class="draw" d="M30 165H70 M100 165H170"/><path class="draw" d="M70 155v20 M100 155v20"/><path class="rung r3" d="M100 165H170" stroke="#14C8F5" stroke-width="3"/></g>
+              <rect class="draw" x="196" y="40" width="108" height="86" rx="8" fill="#050B1F"/>
+              <path class="trend" d="M206 108L226 92L246 100L266 70L286 80L298 58" stroke="#14C8F5" stroke-width="2.500" pathLength="1"/>
+              <text x="206" y="56" font-family="IBM Plex Mono, monospace" font-size="9" fill="#14C8F5" stroke="none">HMI · AUTO</text>
+              <g stroke="none"><circle class="led l1" cx="212" cy="154" r="6"/><circle class="led l2" cx="236" cy="154" r="6"/><circle class="led l3" cx="260" cy="154" r="6"/><circle class="led l4" cx="284" cy="154" r="6"/></g>
+            </svg>
+          </div>
+        </article>
+
+        <article class="st" data-reveal="up">
+          <div class="st__txt">
+            <span class="num-out big">05</span>
+            <p class="label">ESTACIÓN 05</p>
+            <h3>Integración</h3>
+            <p>Robots Yaskawa, ABB, Fanuc y Mitsubishi; visión Cognex y Keyence; pokayokes, QR láser, seguridad y monitoreo de datos.</p>
+            <ul class="chips"><li>Robots</li><li>Visión</li><li>Pokayokes</li><li>QR láser</li></ul>
+          </div>
+          <div class="st__card">
+            <svg viewBox="0 0 320 220" aria-hidden="true" fill="none" stroke="#0A2463" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path class="draw" d="M30 196H170 M60 196v-22h80v22"/>
+              <g>
+                <animateTransform attributeName="transform" type="rotate" values="-28 100 174;-6 100 174;-28 100 174" dur="5s" repeatCount="indefinite"/>
+                <path d="M100 174L100 110" stroke-width="12" stroke="#0A2463"/>
+                <g>
+                  <animateTransform attributeName="transform" type="rotate" values="30 100 110;-10 100 110;30 100 110" dur="5s" repeatCount="indefinite"/>
+                  <path d="M100 110L158 96" stroke-width="10" stroke="#4A90D9"/>
+                  <path d="M158 96v14 M150 112h16" stroke="#FF5A1F" stroke-width="3"/>
+                </g>
+                <circle cx="100" cy="174" r="8" fill="#fff"/><circle cx="100" cy="110" r="7" fill="#fff"/>
+              </g>
+              <g stroke="#14C8F5" stroke-width="2"><path class="draw" d="M196 60V40h20 M284 40h20v20 M304 140v20h-20 M216 160h-20v-20"/></g>
+              <rect x="206" y="84" width="88" height="46" rx="4" stroke="#C9D6EA"/>
+              <path class="scanline" d="M200 90H300" stroke="#14C8F5" stroke-width="2"/>
+              <text x="198" y="182" font-family="IBM Plex Mono, monospace" font-size="9" fill="#4A5877" stroke="none">VISIÓN · OK</text>
+            </svg>
+          </div>
+        </article>
+
+        <article class="st st--last" data-reveal="up">
+          <div class="st__txt">
+            <span class="num-out big">06</span>
+            <p class="label">ESTACIÓN 06</p>
+            <h3>Puesta en marcha y soporte</h3>
+            <p>Soporte de programación PLC en planta: personal técnico al servicio del cliente.</p>
+            <ul class="chips"><li>Arranque</li><li>Soporte en planta</li><li>PLC</li></ul>
+            <button class="btn btn--pri mag" data-wa="Hola, ya tengo un proyecto en mente y me gustaría platicarlo con un ingeniero de SIEMA."><span>Ya tengo un proyecto en mente</span><svg class="ic" aria-hidden="true"><use href="#ic-arrow"/></svg></button>
+          </div>
+          <div class="st__card">
+            <svg viewBox="0 0 320 220" aria-hidden="true" fill="none" stroke="#0A2463" stroke-width="2" stroke-linejoin="round">
+              <rect class="draw" x="20" y="130" width="280" height="22" rx="11"/>
+              <path class="belt-dash" d="M34 141H286" stroke="#14C8F5" stroke-width="2" stroke-dasharray="6 12"/>
+              <g class="cbox b1"><rect x="40" y="98" width="38" height="32" fill="rgba(74,144,217,.2)"/></g>
+              <g class="cbox b2"><rect x="40" y="98" width="38" height="32" fill="rgba(74,144,217,.2)"/></g>
+              <g class="cbox b3"><rect x="40" y="98" width="38" height="32" fill="rgba(74,144,217,.2)"/></g>
+              <rect class="draw" x="206" y="30" width="90" height="48" rx="6" fill="#050B1F"/>
+              <text x="216" y="48" font-family="IBM Plex Mono, monospace" font-size="9" fill="#14C8F5" stroke="none">PIEZAS · RUN</text>
+              <text id="tickN" x="216" y="68" font-family="IBM Plex Mono, monospace" font-size="16" fill="#fff" stroke="none" data-tick="0480">0480</text>
+              <circle class="led l1" cx="60" cy="48" r="7" stroke="none"/>
+              <text x="74" y="52" font-family="IBM Plex Mono, monospace" font-size="10" fill="#4A5877" stroke="none">LÍNEA EN MARCHA</text>
+            </svg>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S5 · SALA DE CONTROL HMI ============ -->
+<section class="hmi" id="capacidades" aria-labelledby="h-hmi">
+  <div class="wrap-x">
+    <p class="label label--l" data-reveal="up">04 · CAPACIDADES</p>
+    <h2 id="h-hmi" data-reveal="up" style="--d:.08s">Todo lo que su línea necesita, en un solo panel.</h2>
+  </div>
+  <div class="wrap-x hmi__stage" id="hmiStage">
+    <div class="bezel" id="bezel">
+      <div class="bezel__bar">
+        <span class="bz-logo">SIEMA·HMI</span>
+        <span class="bz-st"><i class="dot dot--g"></i>AUTO</span>
+        <span class="bz-st"><i class="dot dot--g"></i>RUN</span>
+        <span class="bz-alarm"><i class="dot"></i>ALM 0</span>
+        <span class="bz-clock" id="hmiClock">--:--:--</span>
+      </div>
+      <div class="bezel__body">
+        <div class="tabs" role="tablist" aria-label="Capacidades de SIEMA">
+          <button role="tab" id="tab-mec" aria-controls="pn-mec" aria-selected="true" class="tab on"><span>F1</span>MECÁNICA</button>
+          <button role="tab" id="tab-ele" aria-controls="pn-ele" aria-selected="false" class="tab" tabindex="-1"><span>F2</span>ELECTRÓNICA</button>
+          <button role="tab" id="tab-ven" aria-controls="pn-ven" aria-selected="false" class="tab" tabindex="-1"><span>F3</span>VENTAS</button>
+        </div>
+        <div class="panels">
+          <div class="scanbar" aria-hidden="true"></div>
+          <div class="panel on" role="tabpanel" id="pn-mec" aria-labelledby="tab-mec">
+            <ul class="chipgrid">
+              <li><button class="fch" data-code="M-01" data-t="CAD · Diseño asistido" data-d="Planos 2D, modelado 3D, diseño de troqueles, moldes, gauges, fixtures y herramentales."><i class="led-g"></i><code>M-01</code><b>CAD</b><small>Diseño asistido</small></button></li>
+              <li><button class="fch" data-code="M-02" data-t="CAE · Ingeniería asistida" data-d="Diseño de máquinas, simulación de funcionamiento, elemento finito, factor de seguridad y análisis de fluidos."><i class="led-g"></i><code>M-02</code><b>CAE</b><small>Simulación</small></button></li>
+              <li><button class="fch" data-code="M-03" data-t="CAM · Manufactura asistida" data-d="Moldes, troqueles, gauges, fixtures y herramentales; piezas en serie en centros CNC, torno y fresadora; texturizado, moleteado, insertos, flechas, engranes y matrices."><i class="led-g"></i><code>M-03</code><b>CAM</b><small>Manufactura</small></button></li>
+              <li><button class="fch" data-code="M-04" data-t="Pailería" data-d="Celdas de trabajo, gabinetes, mesas de inspección, soportes, estructuras, tuberías, escaleras, transportadores, racks de material y dollies."><i class="led-g"></i><code>M-04</code><b>Pailería</b><small>Estructuras</small></button></li>
+            </ul>
+          </div>
+          <div class="panel" role="tabpanel" id="pn-ele" aria-labelledby="tab-ele" hidden>
+            <ul class="chipgrid">
+              <li><button class="fch" data-code="E-01" data-t="Tableros de control y potencia" data-d="Diseño de tableros de control y de potencia para su máquina o su línea."><i class="led-g"></i><code>E-01</code><b>Tableros</b><small>Control y potencia</small></button></li>
+              <li><button class="fch" data-code="E-02" data-t="Programación PLC" data-d="Programación en Allen-Bradley, Siemens, Omron y Mitsubishi."><i class="led-g"></i><code>E-02</code><b>Programación PLC</b><small>4 plataformas</small></button></li>
+              <li><button class="fch" data-code="E-03" data-t="Interfaces HMI" data-d="Desarrollo de interfaces hombre-máquina en Allen-Bradley, Siemens, Omron y Mitsubishi."><i class="led-g"></i><code>E-03</code><b>Interfaces HMI</b><small>Operación clara</small></button></li>
+              <li><button class="fch" data-code="E-04" data-t="Control automático" data-d="Sistemas de control automático: PID, control de temperatura, ósmosis inversa, medio filtrante, control químico y tratamiento de aguas."><i class="led-g"></i><code>E-04</code><b>Control automático</b><small>PID · procesos</small></button></li>
+              <li><button class="fch" data-code="E-05" data-t="Diseño e integración de máquinas" data-d="Corte de acero y plástico, desbaste, ensamble, pruebas de fuga, soldadura, dobladoras, troquelado y prensado."><i class="led-g"></i><code>E-05</code><b>Diseño de máquinas</b><small>Integración</small></button></li>
+              <li><button class="fch" data-code="E-06" data-t="Robots" data-d="Programación, mantenimiento e integración de robots Yaskawa, ABB, Fanuc y Mitsubishi."><i class="led-g"></i><code>E-06</code><b>Robots</b><small>4 marcas</small></button></li>
+              <li><button class="fch" data-code="E-07" data-t="Sistemas de visión" data-d="Integración de visión Cognex y Keyence, pokayokes y error proofing."><i class="led-g"></i><code>E-07</code><b>Visión</b><small>Cognex · Keyence</small></button></li>
+              <li><button class="fch" data-code="E-08" data-t="Trazabilidad QR láser" data-d="Integración de sistemas de trazabilidad con marcaje QR láser."><i class="led-g"></i><code>E-08</code><b>Trazabilidad</b><small>QR láser</small></button></li>
+              <li><button class="fch" data-code="E-09" data-t="Seguridad industrial" data-d="Cortinas, interlocks, barreras, alarmas y paros de emergencia."><i class="led-g"></i><code>E-09</code><b>Seguridad</b><small>Cortinas · interlocks</small></button></li>
+              <li><button class="fch" data-code="E-10" data-t="Monitoreo de datos" data-d="Desarrollo de sistemas para monitoreo de datos y redes de comunicación industrial."><i class="led-g"></i><code>E-10</code><b>Monitoreo de datos</b><small>Redes industriales</small></button></li>
+              <li><button class="fch" data-code="E-11" data-t="Soporte PLC en planta" data-d="Personal técnico al servicio del cliente para soporte de programación PLC dentro de su planta."><i class="led-g"></i><code>E-11</code><b>Soporte en planta</b><small>Personal técnico</small></button></li>
+            </ul>
+          </div>
+          <div class="panel" role="tabpanel" id="pn-ven" aria-labelledby="tab-ven" hidden>
+            <ul class="chipgrid">
+              <li><button class="fch" data-code="V-01" data-t="Equipo y consumibles" data-d="Controles, sensores, neumática, hidráulica, transportadores, fluidos y lubricantes, protección personal y refacciones para su planta."><i class="led-g"></i><code>V-01</code><b>Venta de equipo</b><small>Todo en un lugar</small></button></li>
+              <li><button class="fch" data-code="V-02" data-t="Cotización a su medida" data-d="Cuéntenos qué equipo o consumible necesita y le atendemos directo por WhatsApp o llamada."><i class="led-g"></i><code>V-02</code><b>Cotización</b><small>Atención directa</small></button></li>
+              <li class="chipgrid__more"><a class="fch fch--link" href="#equipo"><i class="led-g"></i><code>V-03</code><b>Ver catálogo de equipo</b><small>Ir a la sección</small></a></li>
+            </ul>
+          </div>
+          <aside class="detail" aria-live="polite">
+            <p class="detail__code mono" id="dCode">M-01</p>
+            <h3 id="dTitle">CAD · Diseño asistido</h3>
+            <p id="dText">Planos 2D, modelado 3D, diseño de troqueles, moldes, gauges, fixtures y herramentales.</p>
+            <svg class="detail__chart" viewBox="0 0 240 90" aria-hidden="true"><path d="M0 22H240 M0 45H240 M0 68H240" stroke="rgba(20,200,245,.15)"/><path id="dTrend" d="M0 70 L40 52 L80 60 L120 30 L160 40 L200 18 L240 24" fill="none" stroke="#14C8F5" stroke-width="2.500" stroke-linejoin="round" pathLength="1"/></svg>
+            <p class="detail__st"><i class="dot dot--g"></i>Módulo disponible</p>
+          </aside>
+        </div>
+      </div>
+    </div>
+    <div class="hmi__cta" data-reveal="up"><button class="btn btn--cy mag" data-wa="Hola, quiero ver cómo se aplicaría esto en mi planta."><span>Quiero ver esto en mi planta</span><svg class="ic" aria-hidden="true"><use href="#ic-arrow"/></svg></button></div>
+  </div>
+</section>
+
+<!-- ============ S6 · CELDA SEGURA ============ -->
+<section class="safe grid-bg" id="seguridad" aria-labelledby="h-safe">
+  <div class="wrap-x safe__grid">
+    <div class="safe__txt">
+      <p class="label" data-reveal="up">05 · SEGURIDAD INDUSTRIAL</p>
+      <h2 id="h-safe" data-reveal="up" style="--d:.08s">La seguridad no es un accesorio. Se diseña desde el plano.</h2>
+      <p class="lead" data-reveal="up" style="--d:.16s">Cortinas, interlocks, barreras, alarmas y paros de emergencia integrados con su PLC y su robot.</p>
+      <div class="safe__ctrl" data-reveal="up" style="--d:.24s">
+        <button class="btn btn--alert" id="intrude" aria-pressed="false"><span>Simular intrusión</span></button>
+        <button class="btn btn--pri mag" data-wa="Hola, quiero una celda de trabajo segura con cortinas de luz e interlocks."><span>Quiero una celda segura</span><svg class="ic" aria-hidden="true"><use href="#ic-arrow"/></svg></button>
+      </div>
+      <p class="mono-mini">Simulación ilustrativa · Ciclos de demostración: <b id="cycles">0</b></p>
+    </div>
+    <div class="scene" id="scene" data-reveal="scale">
+      <div class="scene__hud mono"><i class="dot dot--g" id="sLed"></i><span id="sState">AUTO · EN CICLO</span></div>
+      <svg viewBox="0 0 800 480" id="sceneSvg" role="img" aria-label="Celda robótica con cortina de luz: al interrumpir la cortina, el brazo se detiene">
+        <g class="sc-grid" stroke="#C9D6EA" stroke-width="1"><path d="M0 400H800 M0 80H800 M160 0V480 M320 0V480 M480 0V480 M640 0V480"/></g>
+        <!-- banda -->
+        <g><rect x="40" y="372" width="190" height="22" rx="11" fill="#fff" stroke="#0A2463" stroke-width="2"/><path class="belt-dash" d="M54 383H216" stroke="#14C8F5" stroke-width="2" stroke-dasharray="6 12"/><path d="M60 394v22 M210 394v22" stroke="#0A2463" stroke-width="3"/>
+          <rect class="sbox sb1" x="50" y="342" width="34" height="30" fill="#E8EEF7" stroke="#0A2463" stroke-width="2"/><rect class="sbox sb2" x="110" y="342" width="34" height="30" fill="#E8EEF7" stroke="#0A2463" stroke-width="2"/></g>
+        <!-- tarima -->
+        <g><path d="M440 400h170" stroke="#0A2463" stroke-width="4"/><rect x="450" y="386" width="150" height="14" fill="#C9D6EA" stroke="#0A2463" stroke-width="2"/><g id="pallet"></g></g>
+        <!-- base y brazo -->
+        <g><path d="M300 400h60l-8-40h-44z" fill="#0A2463"/><rect x="312" y="350" width="36" height="12" fill="#4A90D9"/></g>
+        <g id="arm" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path id="armL1" stroke="#0A2463" stroke-width="16" d="M330 350L330 250"/>
+          <path id="armL2" stroke="#4A90D9" stroke-width="12" d="M330 250L330 180"/>
+          <path id="grip" stroke="#FF5A1F" stroke-width="4" d="M0 0"/>
+          <circle id="j1" cx="330" cy="350" r="9" fill="#fff" stroke="#0A2463" stroke-width="3"/>
+          <circle id="j2" cx="330" cy="250" r="8" fill="#fff" stroke="#0A2463" stroke-width="3"/>
+          <rect id="carry" width="34" height="30" fill="#E8EEF7" stroke="#0A2463" stroke-width="2" opacity="0"/>
+        </g>
+        <!-- zona operador y cortina -->
+        <g>
+          <rect id="opZone" x="620" y="110" width="170" height="290" fill="rgba(255,90,31,.07)" stroke="#FF5A1F" stroke-width="1.500" stroke-dasharray="6 6"/>
+          <text x="632" y="132" font-family="IBM Plex Mono, monospace" font-size="12" fill="#FF5A1F">ZONA DE OPERADOR</text>
+          <g id="operator" opacity="0" stroke="#0A2463" stroke-width="5" stroke-linecap="round" fill="none"><circle cx="710" cy="270" r="14"/><path d="M710 284v54 M710 300l-24 26 M710 300l24 26 M710 338l-16 44 M710 338l16 44"/></g>
+          <rect x="632" y="130" width="12" height="270" rx="3" fill="#0A2463"/><rect x="740" y="130" width="12" height="270" rx="3" fill="#0A2463"/>
+          <g id="beams" stroke="#14C8F5" stroke-width="3" stroke-linecap="round"></g>
+        </g>
+        <text x="40" y="440" font-family="IBM Plex Mono, monospace" font-size="12" fill="#4A5877">ENTRADA</text>
+        <text x="460" y="440" font-family="IBM Plex Mono, monospace" font-size="12" fill="#4A5877">TARIMA</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S7 · ENTRE A LA PLANTA ============ -->
+<section class="expand" id="fabricacion" aria-labelledby="h-exp">
+  <div class="expand__sticky">
+    <div class="frame" id="frame">
+      <div class="frame__fb" aria-hidden="true">
+        <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="rgba(20,200,245,.35)" stroke-width="1"><path d="M0 100H800 M0 200H800 M0 300H800 M0 400H800 M100 0V500 M200 0V500 M300 0V500 M400 0V500 M500 0V500 M600 0V500 M700 0V500"/></g><g class="gear-spin3" fill="none" stroke="rgba(20,200,245,.55)"><circle cx="560" cy="250" r="150" stroke-width="40" stroke-dasharray="20 20"/><circle cx="560" cy="250" r="120" stroke-width="2"/><circle cx="560" cy="250" r="30" stroke-width="2"/></g></svg>
+      </div>
+      <img class="frame__img" src="https://images.pexels.com/photos/18471441/pexels-photo-18471441.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Robots industriales trabajando en una línea de producción dentro de una fábrica" loading="lazy" decoding="async">
+      <div class="frame__veil"></div>
+    </div>
+    <div class="expand__txt" id="expTxt">
+      <p class="label label--l">06 · FABRICACIÓN</p>
+      <h2 id="h-exp">Lo que diseñamos, lo fabricamos.</h2>
+      <p class="lead">Moldes, troqueles, gauges, fixtures, herramentales y piezas mecanizadas en serie en centros CNC, torno y fresadora.</p>
+      <ul class="callouts">
+        <li style="--k:0"><i></i>CNC · centros de maquinado</li>
+        <li style="--k:1"><i></i>Torno · Fresadora</li>
+        <li style="--k:2"><i></i>Texturizado · Moleteado</li>
+        <li style="--k:3"><i></i>Insertos · Flechas · Engranes · Matrices</li>
+      </ul>
+      <div class="expand__cta"><button class="btn btn--cy mag" data-wa="Hola, quiero cotizar una pieza o herramental. ¿Me pueden apoyar?"><span>Quiero cotizar una pieza</span><svg class="ic" aria-hidden="true"><use href="#ic-arrow"/></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S8 · VENTA DE EQUIPO ============ -->
+<section class="eq" id="equipo" aria-labelledby="h-eq">
+  <div class="wrap-x">
+    <p class="label" data-reveal="up">07 · VENTA DE EQUIPO</p>
+    <h2 id="h-eq" data-reveal="up" style="--d:.08s">Equipo y consumibles que su planta usa todos los días.</h2>
+    <div class="bento">
+      <article class="bt bt--a tilt" data-reveal="up">
+        <svg class="bt__ic" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-plc"/></svg>
+        <h3>Automatización y control</h3>
+        <ul><li>PLC y periféricos</li><li>Variadores de frecuencia</li><li>Servomotores</li><li>Pantallas HMI</li><li>Robots</li><li>Pick and place</li><li>Robots de soldadura</li></ul>
+      </article>
+      <article class="bt bt--b tilt" data-reveal="up" style="--d:.06s">
+        <svg class="bt__ic" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-sensor"/></svg>
+        <h3>Sensores y visión</h3>
+        <ul><li>Inductivos</li><li>Capacitivos</li><li>Fibra óptica</li><li>Fotoeléctricos</li><li>Cámaras y sistemas de visión</li></ul>
+      </article>
+      <article class="bt bt--c tilt" data-reveal="up" style="--d:.1s">
+        <svg class="bt__ic" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-pneu"/></svg>
+        <h3>Neumática e hidráulica</h3>
+        <ul><li>Actuadores y cilindros neumáticos</li><li>Cilindros hidráulicos</li><li>Fluidos hidráulicos</li></ul>
+      </article>
+      <article class="bt bt--d tilt" data-reveal="up" style="--d:.14s">
+        <svg class="bt__ic" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-conv"/></svg>
+        <h3>Transportadores</h3>
+        <ul><li>Para su línea y su proceso</li></ul>
+      </article>
+      <article class="bt bt--e bt--dark tilt" data-reveal="up" style="--d:.06s">
+        <div class="drops" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <svg class="bt__ic" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-drop"/></svg>
+        <h3>Fluidos y lubricantes</h3>
+        <ul><li>Taladrinas–refrigerantes</li><li>Aceites de corte</li><li>Aceites de deformación de metales</li><li>Protectores anticorrosivos</li><li>Grasas</li><li>Anticongelantes</li><li>Lubricante para compresores y motores</li></ul>
+      </article>
+      <article class="bt bt--f tilt" data-reveal="up" style="--d:.12s">
+        <svg class="bt__ic" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-helmet"/></svg>
+        <h3>Seguridad y refacciones</h3>
+        <ul><li>Equipo de protección personal</li><li>Refacciones</li></ul>
+      </article>
+    </div>
+    <div class="eq__cta" data-reveal="up"><button class="btn btn--pri mag" data-wa="Hola, necesito cotizar equipo o consumibles industriales."><span>Necesito cotizar equipo</span><svg class="ic" aria-hidden="true"><use href="#ic-arrow"/></svg></button></div>
+  </div>
+</section>
+
+<!-- ============ S9 · SECTORES ============ -->
+<section class="sec grid-bg" id="sectores" aria-labelledby="h-sec">
+  <div class="wrap-x sec__head">
+    <p class="label" data-reveal="up">08 · SECTORES</p>
+    <h2 id="h-sec" data-reveal="up" style="--d:.08s">Industrias que no pueden parar.</h2>
+    <p class="lead" data-reveal="up" style="--d:.16s">Más de 10 años en la industria automotriz y la misma disciplina de ingeniería en cada sector.</p>
+  </div>
+  <div class="rhombs" id="rhombs">
+    <div class="rrow">
+      <div class="rh"><div class="rh__in"><svg class="ic" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-auto"/></svg><span>Automoción</span></div></div>
+      <div class="rh"><div class="rh__in"><svg class="ic" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-press"/></svg><span>Forja, laminación y estampación</span></div></div>
+      <div class="rh"><div class="rh__in"><svg class="ic" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-plan"/></svg><span>Ingeniería</span></div></div>
+    </div>
+    <div class="rrow rrow--o">
+      <div class="rh"><div class="rh__in"><svg class="ic" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-bottle"/></svg><span>Alimentación</span></div></div>
+      <div class="rh"><div class="rh__in"><svg class="ic" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-flask"/></svg><span>Química</span></div></div>
+      <div class="rh"><div class="rh__in"><svg class="ic" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-crane"/></svg><span>Construcción</span></div></div>
+    </div>
+    <div class="rrow">
+      <div class="rh"><div class="rh__in"><svg class="ic" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-shop"/></svg><span>Servicios</span></div></div>
+      <div class="rh"><div class="rh__in"><svg class="ic" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-ladle"/></svg><span>Acerías y fundición</span></div></div>
+      <div class="rh"><div class="rh__in"><svg class="ic" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-bolt"/></svg><span>Energía</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S10 · CLIENTES ============ -->
+<section class="cli" id="clientes" aria-labelledby="h-cli">
+  <div class="wrap-x">
+    <p class="label" data-reveal="up">09 · CONFIANZA</p>
+    <h2 id="h-cli" data-reveal="up" style="--d:.08s">Empresas que ya confían en nuestra ingeniería.</h2>
+    <ul class="ctable" id="ctable">
+      <li data-reveal="up"><i>A1</i><b data-scramble>SAG MECASA</b></li>
+      <li data-reveal="up" style="--d:.04s"><i>B1</i><b data-scramble>MAHLE</b></li>
+      <li data-reveal="up" style="--d:.08s"><i>C1</i><b data-scramble>AMBBIO</b></li>
+      <li data-reveal="up" style="--d:.12s"><i>D1</i><b data-scramble>TRANS-MATIC</b></li>
+      <li data-reveal="up" style="--d:.04s"><i>A2</i><b data-scramble>BEREL</b></li>
+      <li data-reveal="up" style="--d:.08s"><i>B2</i><b data-scramble>CUAUHTÉMOC MOCTEZUMA</b></li>
+      <li data-reveal="up" style="--d:.12s"><i>C2</i><b data-scramble>BORGWARNER</b></li>
+      <li data-reveal="up" style="--d:.16s"><i>D2</i><b data-scramble>TENNECO AUTOMOTIVE</b></li>
+      <li data-reveal="up" style="--d:.08s"><i>A3</i><b data-scramble>DIMEC</b></li>
+      <li data-reveal="up" style="--d:.12s"><i>B3</i><b data-scramble>CORPORACIÓN SIERRA MADRE</b></li>
+      <li data-reveal="up" style="--d:.16s"><i>C3</i><b data-scramble>GLOBAL CONTAINERS</b></li>
+      <li data-reveal="up" style="--d:.2s"><i>D3</i><b data-scramble>RECKITT</b></li>
+    </ul>
+    <p class="note">Empresas mencionadas en la presentación comercial de SIEMA.</p>
+  </div>
+</section>
+
+<!-- ============ S11 · CÓMO ARRANCAMOS + CTA FINAL ============ -->
+<section class="go" id="arranque" aria-labelledby="h-go">
+  <div class="go__shade" aria-hidden="true"></div>
+  <div class="wrap-x go__in">
+    <p class="label label--l" data-reveal="up">10 · CÓMO ARRANCAMOS</p>
+    <h2 id="h-go" data-reveal="up" style="--d:.08s">¿Listo para que su línea trabaje mejor?</h2>
+    <ol class="steps" id="steps">
+      <li data-reveal="up"><span class="mono">01</span><h3>Cuéntenos su requerimiento</h3><p>Por WhatsApp o llamada: Juan Vera le atiende directo.</p></li>
+      <li data-reveal="up" style="--d:.1s"><span class="mono">02</span><h3>Analizamos y le proponemos</h3><p>Una solución técnica a la medida de su proceso.</p></li>
+      <li data-reveal="up" style="--d:.2s"><span class="mono">03</span><h3>Diseñamos, integramos y arrancamos</h3><p>Del plano a la línea en marcha, con soporte en planta.</p></li>
+    </ol>
+    <div class="go__cta" data-reveal="up">
+      <button class="btn btn--cy btn--xl mag" data-wa="Estoy listo, quiero hablar de mi proyecto con SIEMA México."><span>Estoy listo, hablemos de mi proyecto</span><svg class="ic" aria-hidden="true"><use href="#ic-arrow"/></svg></button>
+      <a class="btn btn--ghost-d btn--lg" href="tel:+524612322115"><span>Llamar al +52 461 232 2115</span></a>
+    </div>
+  </div>
+  <div class="conv" aria-hidden="true"><div class="conv__belt"></div><i class="cb cb1"></i><i class="cb cb2"></i><i class="cb cb3"></i></div>
+</section>
+
+<!-- ============ S12 · CONTACTO ============ -->
+<section class="ct grid-bg" id="contacto" aria-labelledby="h-ct">
+  <div class="wrap-x">
+    <p class="label" data-reveal="up">11 · CONTACTO</p>
+    <h2 id="h-ct" data-reveal="up" style="--d:.08s">Platiquemos de su proyecto.</h2>
+    <div class="ct__grid">
+      <form class="form" id="form" novalidate data-reveal="up">
+        <div class="fld"><label for="f-nombre">Nombre <abbr title="obligatorio">*</abbr></label><input id="f-nombre" name="nombre" type="text" autocomplete="name" required><small class="err" aria-live="polite"></small></div>
+        <div class="fld"><label for="f-empresa">Empresa</label><input id="f-empresa" name="empresa" type="text" autocomplete="organization"></div>
+        <div class="fld"><label for="f-tel">Teléfono <span class="opt">(opcional)</span></label><input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel"></div>
+        <div class="fld"><label for="f-tipo">¿Qué necesita?</label>
+          <select id="f-tipo" name="tipo"><option>Automatización / PLC / HMI</option><option>Diseño de máquinas</option><option>Robots y visión</option><option>Fabricación y pailería</option><option>Venta de equipo</option><option>Otro</option></select></div>
+        <div class="fld fld--full"><label for="f-msg">Mensaje</label><textarea id="f-msg" name="msg" rows="4"></textarea></div>
+        <button type="submit" class="btn btn--wa btn--lg fld--full" id="send"><svg class="ic" aria-hidden="true"><use href="#ic-wa"/></svg><span>Enviar mi requerimiento por WhatsApp</span></button>
+        <p class="form__note fld--full">Al enviar se abrirá WhatsApp con su mensaje listo; usted decide si lo manda.</p>
+      </form>
+      <aside class="card-ct" data-reveal="up" style="--d:.1s">
+        <h3>Juan Vera</h3>
+        <p class="mono-mini">SIEMA MÉXICO · ATENCIÓN DIRECTA</p>
+        <ul class="cinfo">
+          <li><span>Teléfono</span><a href="tel:+524612322115">+52 461 232 2115</a></li>
+          <li><span>Correo</span><a href="mailto:juan.siemamexico@gmail.com">juan.siemamexico@gmail.com</a></li>
+          <li><span>Dirección</span><a href="https://www.google.com/maps/search/?api=1&query=Azalea+43+Valle+Hermoso+Celaya+Guanajuato" target="_blank" rel="noopener">Azalea 43, Col. Valle Hermoso, Celaya, Gto.</a></li>
+          <li><span>Horario</span><b>9:00 a 18:00 h</b></li>
+        </ul>
+        <div class="miniplan" aria-hidden="true">
+          <svg viewBox="0 0 320 160"><g stroke="rgba(20,200,245,.35)" stroke-width="1" fill="none"><path d="M0 40H320 M0 80H320 M0 120H320 M40 0V160 M80 0V160 M120 0V160 M160 0V160 M200 0V160 M240 0V160 M280 0V160"/></g><path d="M0 100H110V50H220V120H320" stroke="#4A90D9" stroke-width="3" fill="none"/><g class="pin"><circle class="radar r1" cx="160" cy="50" r="10" fill="none" stroke="#14C8F5"/><circle class="radar r2" cx="160" cy="50" r="10" fill="none" stroke="#14C8F5"/><path d="M160 66l-8-14a9 9 0 1 1 16 0z" fill="#FF5A1F"/><circle cx="160" cy="46" r="3.500" fill="#fff"/></g></svg>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ S13 · FOOTER ============ -->
+<footer class="ftr" id="footer">
+  <div class="wrap-x">
+    <div class="ftr__word" aria-hidden="true">SIEMA</div>
+    <div class="ftr__grid">
+      <div>
+        <img src="assets/logo.png" alt="Logotipo de SIEMA México" width="82" height="68" class="ftr__logo">
+        <p class="ftr__lema">Sistemas Industriales Mecánicos, Eléctricos y Automatizados</p>
+      </div>
+      <nav aria-label="Pie de página"><a href="#proceso">Proceso</a><a href="#capacidades">Capacidades</a><a href="#seguridad">Seguridad</a><a href="#equipo">Equipo</a><a href="#sectores">Sectores</a><a href="#contacto">Contacto</a></nav>
+      <div class="ftr__c"><a href="tel:+524612322115">+52 461 232 2115</a><a href="mailto:juan.siemamexico@gmail.com">juan.siemamexico@gmail.com</a><span>Azalea 43, Col. Valle Hermoso, Celaya, Gto.</span><span>9:00 a 18:00 h</span></div>
+    </div>
+    <div class="ftr__bot"><p>© 2026 SIEMA México (SIEMAMEXICO). Todos los derechos reservados.</p><a href="#inicio" class="totop" aria-label="Volver arriba"><i></i><span>Volver arriba</span></a></div>
+  </div>
+</footer>
+
+<!-- Botón flotante WhatsApp -->
+<a class="wa-float" id="waFloat" href="https://wa.me/524612322115?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20SIEMA%20M%C3%A9xico%20y%20quiero%20platicar%20de%20mi%20proyecto." target="_blank" rel="noopener" data-wa="Hola, vi la página de SIEMA México y quiero platicar de mi proyecto." aria-label="Escribir por WhatsApp a Juan Vera" style="text-decoration:none">
+  <span class="wa-float__ring"></span><svg class="ic" aria-hidden="true"><use href="#ic-wa"/></svg><span class="wa-float__t">Escríbale a Juan</span>
+</a>
+
+</body>
+</html>
